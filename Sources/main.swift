@@ -102,15 +102,16 @@ enum About {
 // MARK: - Habillage iPhone 17 Pro Max (écran 440×956 pt, cadre titane, îlot dynamique)
 enum Finish: String, CaseIterable {
     case titanium, black, white, desert, orange, blue, silver
-    var colors: (NSColor, NSColor) {
+    var color: NSColor {
+        func c(_ r: CGFloat, _ g: CGFloat, _ b: CGFloat) -> NSColor { NSColor(srgbRed: r, green: g, blue: b, alpha: 1) }
         switch self {
-        case .titanium: return (NSColor(srgbRed: 0.74, green: 0.70, blue: 0.65, alpha: 1), NSColor(srgbRed: 0.46, green: 0.43, blue: 0.39, alpha: 1))
-        case .black:    return (NSColor(srgbRed: 0.30, green: 0.30, blue: 0.32, alpha: 1), NSColor(srgbRed: 0.09, green: 0.09, blue: 0.10, alpha: 1))
-        case .white:    return (NSColor(srgbRed: 0.93, green: 0.92, blue: 0.90, alpha: 1), NSColor(srgbRed: 0.70, green: 0.69, blue: 0.67, alpha: 1))
-        case .desert:   return (NSColor(srgbRed: 0.80, green: 0.68, blue: 0.56, alpha: 1), NSColor(srgbRed: 0.52, green: 0.40, blue: 0.30, alpha: 1))
-        case .orange: return (NSColor(srgbRed: 0.93, green: 0.52, blue: 0.27, alpha: 1), NSColor(srgbRed: 0.58, green: 0.24, blue: 0.08, alpha: 1))
-        case .blue:   return (NSColor(srgbRed: 0.27, green: 0.35, blue: 0.50, alpha: 1), NSColor(srgbRed: 0.09, green: 0.13, blue: 0.22, alpha: 1))
-        case .silver: return (NSColor(srgbRed: 0.90, green: 0.91, blue: 0.93, alpha: 1), NSColor(srgbRed: 0.60, green: 0.61, blue: 0.65, alpha: 1))
+        case .titanium: return c(0.60, 0.57, 0.52)
+        case .black:    return c(0.20, 0.20, 0.21)
+        case .white:    return c(0.87, 0.86, 0.84)
+        case .desert:   return c(0.66, 0.54, 0.43)
+        case .orange:   return c(0.82, 0.42, 0.19)
+        case .blue:     return c(0.19, 0.26, 0.39)
+        case .silver:   return c(0.78, 0.79, 0.82)
         }
     }
 }
@@ -132,8 +133,7 @@ final class DeviceView: NSView {
     override var isFlipped: Bool { true }
     override func draw(_ r: NSRect) {
         let body = NSBezierPath(roundedRect: bounds.insetBy(dx: 1, dy: 1), xRadius: 72, yRadius: 72)
-        let (a, b) = finish.colors
-        NSGradient(colors: [a, b, a])?.draw(in: body, angle: -60)
+        finish.color.setFill(); body.fill()
         NSColor.white.withAlphaComponent(0.35).setStroke(); body.lineWidth = 1.5; body.stroke()
         let inner = NSBezierPath(roundedRect: bounds.insetBy(dx: 6, dy: 6), xRadius: 66, yRadius: 66)
         NSColor.black.setFill(); inner.fill()
